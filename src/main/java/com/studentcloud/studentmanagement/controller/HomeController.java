@@ -6,8 +6,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class HomeController {
 
-    @GetMapping("/")
+    // API welcome endpoint
+    @GetMapping("/api/home")
     public String home() {
         return "Welcome to StudentCloud - Student Management System!";
     }
+
 }
