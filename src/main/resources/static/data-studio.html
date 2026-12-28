@@ -1,296 +1,2159 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StudentCloud | Data Studio</title>
+<title>StudentCloud | Unified Data Studio</title>
+
 <style>
-:root{--bg:#17130f;--panel:#241d17;--panel2:#30271f;--text:#f4eadb;--muted:#b9a995;--accent:#a3a65b;--accent2:#c6a477;--border:#514333;--input:#1d1813;--danger:#e47c70;--success:#9bc48a}
-body.light{--bg:#f5f0e8;--panel:#fffaf2;--panel2:#eee5d8;--text:#30271f;--muted:#786c5e;--accent:#777d3d;--accent2:#9a7148;--border:#d8c9b5;--input:#fff;--danger:#c34f43;--success:#4d873f}
-*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:"Segoe UI",Arial,sans-serif;min-height:100vh;transition:.25s}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--panel);border-right:1px solid var(--border);padding:25px 17px;flex-shrink:0}.logo{font-size:23px;font-weight:800;color:var(--accent2);margin-bottom:8px}.logo span{color:var(--accent)}.sidebar-subtitle{color:var(--muted);font-size:12px;margin-bottom:35px}.nav-title{color:var(--muted);font-size:11px;letter-spacing:1.5px;margin:22px 10px 10px}.nav-link{display:block;padding:12px;margin:5px 0;color:var(--muted);text-decoration:none;border-radius:9px;font-size:14px}.nav-link:hover,.nav-link.active{background:var(--panel2);color:var(--accent)}.sidebar-footer{margin-top:45px;padding:13px;border:1px solid var(--border);border-radius:10px;color:var(--muted);font-size:12px;line-height:1.7}.main{flex:1;min-width:0;padding:28px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px;flex-wrap:wrap}.page-title{font-size:27px;font-weight:750}.page-subtitle,.card-description{color:var(--muted);margin-top:6px;font-size:13px;line-height:1.6}.top-actions,.toolbar{display:flex;gap:9px;flex-wrap:wrap}.btn{padding:10px 15px;border-radius:8px;background:var(--accent);color:#17150f;font-weight:700;font-size:13px;transition:.2s}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:21px;margin-bottom:22px}.card-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}.card h2{font-size:17px}.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}.tab-btn{padding:11px 18px;background:var(--panel);border:1px solid var(--border);color:var(--muted);border-radius:8px}.tab-btn.active{background:var(--accent);color:#17150f;font-weight:700}.tab-content{display:none}.tab-content.active{display:block}.input{background:var(--input);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:8px;outline:none;min-width:0}.input:focus{border-color:var(--accent)}.toolbar{margin-bottom:17px}.toolbar .input{flex:1;min-width:170px}.table-wrapper{overflow-x:auto;border:1px solid var(--border);border-radius:9px}table{border-collapse:collapse;width:100%;min-width:700px}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--border);font-size:13px}th{color:var(--accent2);background:var(--panel2);font-weight:700}tbody tr:hover{background:var(--panel2)}td[contenteditable=true]{outline:none;cursor:text}td[contenteditable=true]:focus{box-shadow:inset 0 0 0 1px var(--accent);background:var(--input)}.status-message{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.6}.status-message.error,.invalid{color:var(--danger)}.status-message.success,.valid{color:var(--success)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:20px}.stat{background:var(--panel2);border:1px solid var(--border);padding:17px;border-radius:10px}.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:25px;font-weight:800;margin-top:8px}.upload-box{border:1px dashed var(--accent);background:var(--panel2);border-radius:11px;padding:25px;text-align:center}.upload-box input{display:block;max-width:100%;margin:15px auto;color:var(--muted)}.import-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.import-stat{background:var(--panel2);padding:14px;border-radius:9px;border:1px solid var(--border)}.import-stat strong{display:block;font-size:22px;margin-top:6px}.table-section-title{margin:23px 0 12px;font-size:15px}.sql-editor{width:100%;min-height:220px;resize:vertical;background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:15px;outline:none;font-family:Consolas,monospace;font-size:13px;line-height:1.6}.placeholder{padding:20px;background:var(--panel2);border:1px dashed var(--border);border-radius:10px;color:var(--muted);line-height:1.7}.hidden{display:none!important}.sql-history-item{padding:12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.sql-history-query{color:var(--accent2);font-size:12px;overflow-wrap:anywhere;flex:1}
-@media(max-width:850px){.sidebar{width:190px}.main{padding:20px}}@media(max-width:650px){.app{display:block}.sidebar{width:100%;border-right:0;border-bottom:1px solid var(--border);padding:17px}.sidebar-subtitle,.sidebar-footer,.nav-title{display:none}.sidebar nav{display:flex;flex-wrap:wrap;gap:5px;margin-top:15px}.nav-link{padding:9px;font-size:12px}.main{padding:16px}.stats,.import-summary{grid-template-columns:1fr}.page-title{font-size:22px}}
+:root{
+    --bg:#17130f;
+    --panel:#241d17;
+    --panel2:#30271f;
+    --text:#f4eadb;
+    --muted:#b9a995;
+    --accent:#a3a65b;
+    --accent2:#c6a477;
+    --border:#514333;
+    --input:#1d1813;
+    --danger:#e47c70;
+    --success:#9bc48a;
+}
+body.light{
+    --bg:#f5f0e8;
+    --panel:#fffaf2;
+    --panel2:#eee5d8;
+    --text:#30271f;
+    --muted:#786c5e;
+    --accent:#777d3d;
+    --accent2:#9a7148;
+    --border:#d8c9b5;
+    --input:#fff;
+    --danger:#c34f43;
+    --success:#4d873f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",Arial,sans-serif;
+    min-height:100vh;
+    transition:.25s;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+button:disabled{opacity:.5;cursor:not-allowed}
+.app{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+    width:245px;
+    background:var(--panel);
+    border-right:1px solid var(--border);
+    padding:25px 17px;
+    flex-shrink:0;
+}
+.logo{
+    font-size:23px;
+    font-weight:800;
+    color:var(--accent2);
+    margin-bottom:8px;
+}
+.logo span{color:var(--accent)}
+.sidebar-subtitle{
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:35px;
+}
+.nav-title{
+    color:var(--muted);
+    font-size:11px;
+    letter-spacing:1.5px;
+    margin:22px 10px 10px;
+}
+.nav-link{
+    display:block;
+    padding:12px;
+    margin:5px 0;
+    color:var(--muted);
+    text-decoration:none;
+    border-radius:9px;
+    font-size:14px;
+}
+.nav-link:hover,.nav-link.active{
+    background:var(--panel2);
+    color:var(--accent);
+}
+.sidebar-footer{
+    margin-top:45px;
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+}
+
+/* MAIN */
+.main{
+    flex:1;
+    min-width:0;
+    padding:28px;
+}
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:28px;
+    flex-wrap:wrap;
+}
+.page-title{font-size:27px;font-weight:750}
+.page-subtitle,.card-description{
+    color:var(--muted);
+    margin-top:6px;
+    font-size:13px;
+    line-height:1.6;
+}
+.top-actions,.toolbar,.form-actions{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+}
+.btn{
+    padding:10px 15px;
+    border-radius:8px;
+    background:var(--accent);
+    color:#17150f;
+    font-weight:700;
+    font-size:13px;
+    transition:.2s;
+}
+.btn:hover{filter:brightness(1.12)}
+.btn.secondary{
+    background:var(--panel2);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:21px;
+    margin-bottom:22px;
+}
+.card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:17px;
+}
+.card h2{font-size:17px}
+
+/* TABS */
+.tabs{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+}
+.tab-btn{
+    padding:11px 18px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    color:var(--muted);
+    border-radius:8px;
+}
+.tab-btn.active{
+    background:var(--accent);
+    color:#17150f;
+    font-weight:700;
+}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* INPUTS */
+.input{
+    background:var(--input);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:10px 12px;
+    border-radius:8px;
+    outline:none;
+    min-width:0;
+}
+.input:focus{border-color:var(--accent)}
+.toolbar{margin-bottom:17px}
+.toolbar .input{flex:1;min-width:170px}
+
+/* TABLES */
+.table-wrapper{
+    overflow-x:auto;
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+table{
+    border-collapse:collapse;
+    width:100%;
+    min-width:700px;
+}
+th,td{
+    padding:12px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+}
+th{
+    color:var(--accent2);
+    background:var(--panel2);
+    font-weight:700;
+}
+tbody tr:hover{background:var(--panel2)}
+.sortable{
+    cursor:pointer;
+    user-select:none;
+    white-space:nowrap;
+}
+.sortable:hover{color:var(--accent)}
+.sort-indicator{
+    font-size:11px;
+    margin-left:5px;
+    color:var(--accent);
+}
+td[contenteditable="true"]{
+    outline:none;
+    cursor:text;
+}
+td[contenteditable="true"]:focus{
+    box-shadow:inset 0 0 0 1px var(--accent);
+    background:var(--input);
+}
+
+/* STATUS */
+.status-message{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:12px;
+    line-height:1.6;
+}
+.status-message.error,.invalid{color:var(--danger)}
+.status-message.success,.valid{color:var(--success)}
+
+/* STATISTICS */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:13px;
+    margin-bottom:20px;
+}
+.stat{
+    background:var(--panel2);
+    border:1px solid var(--border);
+    padding:17px;
+    border-radius:10px;
+}
+.stat-label{color:var(--muted);font-size:12px}
+.stat-value{
+    font-size:25px;
+    font-weight:800;
+    margin-top:8px;
+}
+
+/* FORMS */
+.placeholder{
+    padding:20px;
+    background:var(--panel2);
+    border:1px dashed var(--border);
+    border-radius:10px;
+    color:var(--muted);
+    line-height:1.7;
+}
+.hidden{display:none!important}
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    margin:15px 0;
+}
+.form-grid .input{width:100%}
+.upload-box{
+    border:1px dashed var(--accent);
+    background:var(--panel2);
+    border-radius:11px;
+    padding:25px;
+    text-align:center;
+}
+.upload-box input{
+    display:block;
+    max-width:100%;
+    margin:15px auto;
+    color:var(--muted);
+}
+.import-summary{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px;
+    margin:18px 0;
+}
+.import-stat{
+    background:var(--panel2);
+    padding:14px;
+    border-radius:9px;
+    border:1px solid var(--border);
+}
+.import-stat strong{
+    display:block;
+    font-size:22px;
+    margin-top:6px;
+}
+.table-section-title{margin:23px 0 12px;font-size:15px}
+
+/* PAGINATION */
+.pagination{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin:17px 0;
+}
+.pagination-info{
+    color:var(--muted);
+    font-size:13px;
+}
+.pagination-controls{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    flex-wrap:wrap;
+}
+.pagination-controls .input{max-width:145px}
+.dirty-indicator{
+    color:var(--accent2);
+    font-size:12px;
+    margin-top:8px;
+}
+
+/* SQL */
+.sql-editor{
+    width:100%;
+    min-height:220px;
+    resize:vertical;
+    background:var(--input);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:15px;
+    outline:none;
+    font-family:Consolas,monospace;
+    font-size:13px;
+    line-height:1.6;
+}
+.sql-history-item{
+    padding:12px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+.sql-history-query{
+    color:var(--accent2);
+    font-size:12px;
+    overflow-wrap:anywhere;
+    flex:1;
+}
+
+/* DATABASE */
+.database-layout{
+    display:grid;
+    grid-template-columns:minmax(230px,280px) 1fr;
+    gap:18px;
+}
+.database-panel{
+    background:var(--panel2);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:15px;
+    min-width:0;
+}
+.database-panel h3{font-size:15px;margin-bottom:12px}
+.database-table{margin-top:9px}
+.database-table-button{
+    width:100%;
+    text-align:left;
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:11px;
+    font-size:13px;
+}
+.database-table-button:hover,.database-table-button.selected{
+    border-color:var(--accent);
+    color:var(--accent);
+}
+.database-columns{padding:8px 10px 5px 15px}
+.database-column{
+    font-size:12px;
+    color:var(--muted);
+    padding:7px 4px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+}
+.database-column strong{
+    color:var(--text);
+    font-weight:500;
+    overflow-wrap:anywhere;
+}
+.database-column span{color:var(--accent2);white-space:nowrap}
+.database-info{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.database-badge{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:10px 13px;
+    font-size:12px;
+    color:var(--muted);
+}
+.database-badge strong{color:var(--accent);margin-left:5px}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+    .sidebar{width:190px}
+    .main{padding:20px}
+    .database-layout{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+    .app{display:block}
+    .sidebar{
+        width:100%;
+        border-right:0;
+        border-bottom:1px solid var(--border);
+        padding:17px;
+    }
+    .sidebar-subtitle,.sidebar-footer,.nav-title{display:none}
+    .sidebar nav{
+        display:flex;
+        flex-wrap:wrap;
+        gap:5px;
+        margin-top:15px;
+    }
+    .nav-link{padding:9px;font-size:12px}
+    .main{padding:16px}
+    .stats,.import-summary,.form-grid{grid-template-columns:1fr}
+    .page-title{font-size:22px}
+}
 </style>
 </head>
+
 <body>
+
 <div class="app">
+
 <aside class="sidebar">
-  <div class="logo">Student<span>Cloud</span></div>
-  <div class="sidebar-subtitle">Intelligent Academic Workspace</div>
-  <div class="nav-title">WORKSPACE</div>
-  <nav>
-    <a class="nav-link" href="/">Overview</a>
-    <a class="nav-link" href="/">Student Management</a>
-    <a class="nav-link active" href="/data-studio.html">Data Studio</a>
-    <a class="nav-link" href="#sql" onclick="switchTab('sql')">SQL Workbench</a>
-  </nav>
-  <div class="nav-title">PLATFORM</div>
-  <nav>
-    <a class="nav-link" href="#spreadsheet" onclick="switchTab('spreadsheet')">Spreadsheet Studio</a>
-    <a class="nav-link" href="#import" onclick="switchTab('spreadsheet');showImport()">Excel Import</a>
-  </nav>
-  <div class="sidebar-footer"><strong>StudentCloud</strong><br>Build • Learn • Grow<br>Cloud workspace for smarter data management.</div>
+    <div class="logo">Student <span>Cloud</span></div>
+    <div class="sidebar-subtitle">Intelligent Academic Workspace</div>
+
+    <div class="nav-title">WORKSPACE</div>
+    <nav>
+        <a class="nav-link" href="/">Overview</a>
+        <a class="nav-link" href="/">Student Management</a>
+        <a class="nav-link active" href="/data-studio.html">Data Studio</a>
+        <a class="nav-link" href="#sql" onclick="switchTab('sql')">SQL Workbench</a>
+    </nav>
+
+    <div class="nav-title">PLATFORM</div>
+    <nav>
+        <a class="nav-link" href="#spreadsheet" onclick="switchTab('spreadsheet')">Spreadsheet Studio</a>
+        <a class="nav-link" href="#import" onclick="switchTab('spreadsheet');showImport()">Excel Import</a>
+        <a class="nav-link" href="#database" onclick="switchTab('database')">Database Explorer</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <strong>StudentCloud</strong><br>
+        Build • Learn • Grow<br>
+        Cloud workspace for smarter data management.
+    </div>
 </aside>
 
 <main class="main">
+
 <header class="topbar">
-  <div><div class="page-title">Unified Data Studio</div><div class="page-subtitle">Manage spreadsheets and student records in one workspace.</div></div>
-  <div class="top-actions"><button class="btn secondary" onclick="toggleTheme()">☀ / ☾ Theme</button><a href="/" class="btn secondary" style="text-decoration:none">Dashboard</a></div>
+    <div>
+        <div class="page-title">Unified Data Studio</div>
+        <div class="page-subtitle">
+            Manage spreadsheets, SQL queries and database tables in one workspace.
+        </div>
+    </div>
+    <div class="top-actions">
+        <button class="btn secondary" onclick="toggleTheme()">☀ / ☾ Theme</button>
+        <a href="/" class="btn secondary" style="text-decoration:none">Dashboard</a>
+    </div>
 </header>
 
 <div class="tabs">
-  <button class="tab-btn active" id="spreadsheetTab" onclick="switchTab('spreadsheet')">Spreadsheet Studio</button>
-  <button class="tab-btn" id="sqlTab" onclick="switchTab('sql')">SQL Workbench</button>
+    <button class="tab-btn active" id="spreadsheetTab"
+        onclick="switchTab('spreadsheet')">Spreadsheet Studio</button>
+    <button class="tab-btn" id="sqlTab"
+        onclick="switchTab('sql')">SQL Workbench</button>
+    <button class="tab-btn" id="databaseTab"
+        onclick="switchTab('database')">Database Explorer</button>
 </div>
 
+<!-- SPREADSHEET STUDIO -->
+
 <section id="spreadsheet" class="tab-content active">
-  <div class="stats">
-    <div class="stat"><div class="stat-label">Total Students</div><div class="stat-value" id="totalCount">0</div></div>
-    <div class="stat"><div class="stat-label">Departments</div><div class="stat-value" id="departmentCount">0</div></div>
-    <div class="stat"><div class="stat-label">Data Source</div><div class="stat-value" style="font-size:18px">MySQL</div></div>
-  </div>
 
-  <div class="card">
-    <div class="card-header">
-      <div><h2>Student Spreadsheet</h2><p class="card-description">View and edit student records connected to MySQL.</p></div>
-      <div class="top-actions"><button class="btn secondary" onclick="loadStudents()">↻ Refresh</button><a class="btn" href="/api/excel/export" style="text-decoration:none">↓ Export Excel</a></div>
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-label">Total Students</div>
+            <div class="stat-value" id="totalCount">0</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">Departments</div>
+            <div class="stat-value" id="departmentCount">0</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">Data Source</div>
+            <div class="stat-value" style="font-size:18px">MySQL</div>
+        </div>
     </div>
-    <div class="toolbar">
-      <input class="input" id="searchInput" placeholder="Search students..." oninput="renderStudents()">
-      <select class="input" id="departmentFilter" onchange="renderStudents()"><option value="">All Departments</option></select>
-    </div>
-    <div class="table-wrapper"><table>
-      <thead><tr><th>S.No</th><th>Student ID</th><th>Name</th><th>Email</th><th>Department</th><th>Age</th></tr></thead>
-      <tbody id="studentGrid"><tr><td colspan="6">Loading student records...</td></tr></tbody>
-    </table></div>
-    <div class="toolbar" style="margin-top:15px"><button class="btn" onclick="saveChanges()">Save Changes</button><button class="btn secondary" onclick="discardChanges()">Discard Changes</button></div>
-    <div id="gridStatus" class="status-message">Loading student records...</div>
-  </div>
 
-  <div class="card" id="excelImportSection">
-    <div class="card-header"><div><h2>Excel Import Engine</h2><p class="card-description">Upload an Excel workbook, validate records, preview the results, and import valid records into MySQL.</p></div></div>
-    <div class="upload-box">
-      <h3>Upload Excel Workbook</h3><p class="card-description">Supported format: .xlsx</p>
-      <input type="file" id="excelFileInput" accept=".xlsx">
-      <button class="btn" id="previewButton" onclick="previewExcel()">Preview Excel</button>
-      <div id="excelImportStatus" class="status-message" aria-live="polite"></div>
+    <div class="card">
+
+        <div class="card-header">
+            <div>
+                <h2>Student Spreadsheet</h2>
+                <p class="card-description">
+                    View, search, sort and edit student records connected to MySQL.
+                </p>
+            </div>
+            <div class="top-actions">
+                <button class="btn" onclick="showAddStudentForm()">+ Add Student</button>
+                <button class="btn secondary" onclick="loadStudents()">↻ Refresh</button>
+                <a class="btn" href="/api/excel/export" style="text-decoration:none">
+                    ↓ Export Excel
+                </a>
+            </div>
+        </div>
+
+        <!-- ADD STUDENT -->
+
+        <div id="addStudentForm" class="placeholder hidden" style="margin-bottom:18px">
+            <h3 style="color:var(--text)">Register New Student</h3>
+            <p class="card-description">
+                Enter student details to create a new database record.
+            </p>
+
+            <div class="form-grid">
+                <input class="input" id="newStudentName"
+                    placeholder="Student Name" maxlength="100">
+                <input class="input" id="newStudentEmail"
+                    type="email" placeholder="Email Address" maxlength="150">
+                <input class="input" id="newStudentDepartment"
+                    placeholder="Department" maxlength="100">
+                <input class="input" id="newStudentAge"
+                    type="number" min="16" max="60" placeholder="Age">
+            </div>
+
+            <div class="form-actions">
+                <button class="btn" id="addStudentButton" onclick="addStudent()">
+                    Save Student
+                </button>
+                <button class="btn secondary" onclick="hideAddStudentForm()">Cancel</button>
+            </div>
+            <div id="addStudentStatus" class="status-message" aria-live="polite"></div>
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="toolbar">
+            <input class="input" id="searchInput"
+                placeholder="Search by name, email, ID or department..."
+                oninput="resetStudentPage()">
+
+            <select class="input" id="departmentFilter"
+                onchange="resetStudentPage()">
+                <option value="">All Departments</option>
+            </select>
+        </div>
+
+        <!-- STUDENT TABLE -->
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th class="sortable" onclick="sortStudents('id')">
+                            Student ID <span class="sort-indicator" id="sort-id">↕</span>
+                        </th>
+                        <th class="sortable" onclick="sortStudents('name')">
+                            Name <span class="sort-indicator" id="sort-name">↕</span>
+                        </th>
+                        <th class="sortable" onclick="sortStudents('email')">
+                            Email <span class="sort-indicator" id="sort-email">↕</span>
+                        </th>
+                        <th class="sortable" onclick="sortStudents('department')">
+                            Department <span class="sort-indicator" id="sort-department">↕</span>
+                        </th>
+                        <th class="sortable" onclick="sortStudents('age')">
+                            Age <span class="sort-indicator" id="sort-age">↕</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="studentGrid">
+                    <tr><td colspan="6">Loading student records...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PAGINATION -->
+
+        <div class="pagination">
+            <div class="pagination-info" id="studentPageInfo">
+                Showing 0 records
+            </div>
+
+            <div class="pagination-controls">
+                <button class="btn secondary" id="previousPageButton"
+                    onclick="changeStudentPage(-1)" disabled>← Previous</button>
+
+                <button class="btn secondary" id="nextPageButton"
+                    onclick="changeStudentPage(1)" disabled>Next →</button>
+
+                <select class="input" id="pageSizeSelect"
+                    onchange="changePageSize()">
+                    <option value="10">10 per page</option>
+                    <option value="25">25 per page</option>
+                    <option value="50">50 per page</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="pendingChanges" class="dirty-indicator"></div>
+
+        <!-- SAVE AND DISCARD -->
+
+        <div class="toolbar" style="margin-top:15px">
+            <button class="btn" id="saveChangesButton" onclick="saveChanges()">
+                Save Changes
+            </button>
+            <button class="btn secondary" onclick="discardChanges()">
+                Discard Changes
+            </button>
+        </div>
+
+        <div id="gridStatus" class="status-message" aria-live="polite">
+            Loading student records...
+        </div>
     </div>
-    <div id="excelPreviewResults" class="hidden">
-      <div class="import-summary">
-        <div class="import-stat">Total Records<strong id="previewTotal">0</strong></div>
-        <div class="import-stat">Valid Records<strong class="valid" id="previewValid">0</strong></div>
-        <div class="import-stat">Invalid Records<strong class="invalid" id="previewInvalid">0</strong></div>
-      </div>
-      <h3 class="table-section-title">Valid Student Records</h3>
-      <div class="table-wrapper"><table><thead><tr><th>Excel Row</th><th>Name</th><th>Email</th><th>Department</th><th>Age</th><th>Status</th></tr></thead><tbody id="validPreviewRows"></tbody></table></div>
-      <h3 class="table-section-title">Invalid Student Records</h3>
-      <div class="table-wrapper"><table><thead><tr><th>Excel Row</th><th>Name</th><th>Email</th><th>Department</th><th>Errors</th></tr></thead><tbody id="invalidPreviewRows"></tbody></table></div>
-      <div class="toolbar" style="margin-top:20px"><button class="btn" id="importButton" onclick="importExcel()" disabled>Import Valid Records to MySQL</button><button class="btn secondary" onclick="resetExcelImport()">Cancel / Choose Another File</button></div>
-      <p class="status-message" id="importHelp">Preview only: records have not been saved to MySQL.</p>
-      <div id="importResult" class="status-message" aria-live="polite"></div>
+
+    <!-- EXCEL IMPORT -->
+
+    <div class="card" id="excelImportSection">
+        <div class="card-header">
+            <div>
+                <h2>Excel Import Engine</h2>
+                <p class="card-description">
+                    Upload an Excel workbook, validate records, preview results,
+                    and import valid records into MySQL.
+                </p>
+            </div>
+        </div>
+
+        <div class="upload-box">
+            <h3>Upload Excel Workbook</h3>
+            <p class="card-description">Supported format: .xlsx</p>
+            <input type="file" id="excelFileInput" accept=".xlsx">
+            <button class="btn" id="previewButton" onclick="previewExcel()">
+                Preview Excel
+            </button>
+            <div id="excelImportStatus" class="status-message" aria-live="polite"></div>
+        </div>
+
+        <div id="excelPreviewResults" class="hidden">
+
+            <div class="import-summary">
+                <div class="import-stat">
+                    Total Records<strong id="previewTotal">0</strong>
+                </div>
+                <div class="import-stat">
+                    Valid Records<strong class="valid" id="previewValid">0</strong>
+                </div>
+                <div class="import-stat">
+                    Invalid Records<strong class="invalid" id="previewInvalid">0</strong>
+                </div>
+            </div>
+
+            <h3 class="table-section-title">Valid Student Records</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Excel Row</th><th>Name</th><th>Email</th>
+                            <th>Department</th><th>Age</th><th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="validPreviewRows"></tbody>
+                </table>
+            </div>
+
+            <h3 class="table-section-title">Invalid Student Records</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Excel Row</th><th>Name</th><th>Email</th>
+                            <th>Department</th><th>Errors</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invalidPreviewRows"></tbody>
+                </table>
+            </div>
+
+            <div class="toolbar" style="margin-top:20px">
+                <button class="btn" id="importButton"
+                    onclick="importExcel()" disabled>
+                    Import Valid Records to MySQL
+                </button>
+                <button class="btn secondary" onclick="resetExcelImport()">
+                    Cancel / Choose Another File
+                </button>
+            </div>
+
+            <p class="status-message" id="importHelp">
+                Preview only: records have not been saved to MySQL.
+            </p>
+            <div id="importResult" class="status-message" aria-live="polite"></div>
+        </div>
     </div>
-  </div>
 </section>
+
+<!-- SQL WORKBENCH -->
 
 <section id="sql" class="tab-content">
-  <div class="card">
-    <div class="card-header"><div><h2>SQL Workbench</h2><p class="card-description">Execute SQL queries and manage your StudentCloud database.</p></div><span class="valid">● SQL Module</span></div>
-    <div class="placeholder"><strong>StudentCloud Database Workbench</strong><br>Run SQL queries against your configured StudentCloud database. Use destructive commands carefully.</div>
-    <h3 style="margin:22px 0 12px">SQL Query Editor</h3>
-    <textarea class="sql-editor" id="sqlEditor" spellcheck="false">SELECT * FROM student;</textarea>
-    <div class="toolbar" style="margin-top:15px">
-      <button class="btn" id="runSqlButton" onclick="executeSqlQuery()">▶ Run Query</button>
-      <button class="btn secondary" onclick="clearSqlEditor()">Clear</button>
-      <button class="btn secondary" onclick="loadSampleQuery()">Sample Query</button>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2>SQL Workbench</h2>
+                <p class="card-description">
+                    Execute SQL queries and manage your StudentCloud database.
+                </p>
+            </div>
+            <span class="valid">● SQL Module</span>
+        </div>
+
+        <div class="placeholder">
+            <strong>StudentCloud Database Workbench</strong><br>
+            Run SQL queries against your configured StudentCloud database.
+            Use destructive commands carefully.
+        </div>
+
+        <h3 style="margin:22px 0 12px">SQL Query Editor</h3>
+
+        <textarea class="sql-editor" id="sqlEditor" spellcheck="false">SELECT * FROM student;</textarea>
+
+        <div class="toolbar" style="margin-top:15px">
+            <button class="btn" id="runSqlButton" onclick="executeSqlQuery()">
+                ▶ Run Query
+            </button>
+            <button class="btn secondary" onclick="clearSqlEditor()">Clear</button>
+            <button class="btn secondary" onclick="loadSampleQuery()">Sample Query</button>
+        </div>
+
+        <div id="sqlStatus" class="status-message" aria-live="polite">
+            Enter a SQL query and click Run Query. Ctrl + Enter also runs it.
+        </div>
+
+        <div id="sqlResultsSection" class="hidden">
+
+            <div class="stats" style="margin-top:20px">
+                <div class="stat">
+                    <div class="stat-label">Rows Returned / Affected</div>
+                    <div class="stat-value" id="sqlRowCount">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Columns</div>
+                    <div class="stat-value" id="sqlColumnCount">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Query Status</div>
+                    <div class="stat-value valid" style="font-size:18px">Success</div>
+                </div>
+            </div>
+
+            <div class="card-header">
+                <h3>Query Results</h3>
+                <button class="btn secondary" onclick="openSqlResultsInSpreadsheet()">
+                    Open in Spreadsheet Studio
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead id="sqlResultHead"></thead>
+                    <tbody id="sqlResultBody"></tbody>
+                </table>
+            </div>
+
+            <p id="sqlTruncatedMessage" class="status-message"></p>
+        </div>
+
+        <div style="margin-top:25px">
+            <div class="card-header">
+                <h3>Query History</h3>
+                <button class="btn secondary" onclick="clearSqlHistory()">
+                    Clear History
+                </button>
+            </div>
+            <div id="sqlHistory" class="placeholder">No previous queries.</div>
+        </div>
     </div>
-    <div id="sqlStatus" class="status-message" aria-live="polite">Enter a query and click Run Query. Ctrl + Enter also runs the query.</div>
-    <div id="sqlResultsSection" class="hidden">
-      <div class="stats" style="margin-top:20px">
-        <div class="stat"><div class="stat-label">Rows Returned / Affected</div><div class="stat-value" id="sqlRowCount">0</div></div>
-        <div class="stat"><div class="stat-label">Columns</div><div class="stat-value" id="sqlColumnCount">0</div></div>
-        <div class="stat"><div class="stat-label">Query Status</div><div class="stat-value valid" style="font-size:18px">Success</div></div>
-      </div>
-      <div class="card-header"><h3>Query Results</h3><button class="btn secondary" onclick="openSqlResultsInSpreadsheet()">Open in Spreadsheet Studio</button></div>
-      <div class="table-wrapper"><table><thead id="sqlResultHead"></thead><tbody id="sqlResultBody"></tbody></table></div>
-      <p id="sqlTruncatedMessage" class="status-message"></p>
-    </div>
-    <div style="margin-top:25px">
-      <div class="card-header"><h3>Query History</h3><button class="btn secondary" onclick="clearSqlHistory()">Clear History</button></div>
-      <div id="sqlHistory" class="placeholder">No previous queries.</div>
-    </div>
-  </div>
 </section>
+
+<!-- DATABASE EXPLORER -->
+
+<section id="database" class="tab-content">
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2>Database Explorer</h2>
+                <p class="card-description">
+                    Explore tables and column structures in your connected MySQL database.
+                </p>
+            </div>
+            <button class="btn secondary" id="refreshDatabaseButton"
+                onclick="loadDatabaseTables()">↻ Refresh Database</button>
+        </div>
+
+        <div class="database-info">
+            <div class="database-badge">
+                Database <strong id="databaseName">Loading...</strong>
+            </div>
+            <div class="database-badge">
+                Tables <strong id="databaseTableCount">0</strong>
+            </div>
+        </div>
+
+        <div class="database-layout">
+            <div class="database-panel">
+                <h3>▤ Database Tables</h3>
+                <div id="databaseTables">
+                    <p class="status-message">Loading database tables...</p>
+                </div>
+            </div>
+
+            <div class="database-panel">
+                <h3>Table Structure</h3>
+                <div id="databaseDetails" class="placeholder">
+                    Select a table to inspect its columns.
+                </div>
+            </div>
+        </div>
+
+        <div id="databaseStatus" class="status-message" aria-live="polite">
+            Connecting to database...
+        </div>
+    </div>
+</section>
+
 </main>
 </div>
 
 <script>
+
 /* THEME */
-function applyTheme(){const theme=localStorage.getItem("studentcloud-theme")||"dark";document.body.classList.toggle("light",theme==="light")}
-function toggleTheme(){const light=document.body.classList.toggle("light");localStorage.setItem("studentcloud-theme",light?"light":"dark")}
+
+function applyTheme(){
+    const theme=localStorage.getItem("studentcloud-theme")||"dark";
+    document.body.classList.toggle("light",theme==="light");
+}
+
+function toggleTheme(){
+    const light=document.body.classList.toggle("light");
+    localStorage.setItem("studentcloud-theme",light?"light":"dark");
+}
+
 applyTheme();
 
-/* TABS */
+
+/* NAVIGATION */
+
 function switchTab(tab){
-  document.querySelectorAll(".tab-content").forEach(x=>x.classList.remove("active"));
-  document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));
-  if(tab==="sql"){document.getElementById("sql").classList.add("active");document.getElementById("sqlTab").classList.add("active")}
-  else{document.getElementById("spreadsheet").classList.add("active");document.getElementById("spreadsheetTab").classList.add("active")}
+    document.querySelectorAll(".tab-content")
+        .forEach(x=>x.classList.remove("active"));
+
+    document.querySelectorAll(".tab-btn")
+        .forEach(x=>x.classList.remove("active"));
+
+    document.getElementById(tab).classList.add("active");
+    document.getElementById(tab+"Tab").classList.add("active");
+
+    if(tab==="database")loadDatabaseTables();
 }
-function showImport(){setTimeout(()=>document.getElementById("excelImportSection").scrollIntoView({behavior:"smooth"}),100)}
+
+function showImport(){
+    setTimeout(()=>{
+        document.getElementById("excelImportSection")
+            .scrollIntoView({behavior:"smooth"});
+    },100);
+}
+
+
+/* COMMON HELPERS */
+
+function escapeHTML(value){
+    return String(value??"").replace(/[&<>"']/g,c=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[c]));
+}
+
+function isValidEmail(email){
+    return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email);
+}
+
 
 /* STUDENT DATA */
+
 const API_URL="/api/students";
+
 let allStudents=[];
 let originalStudents=[];
+
+let currentSort={
+    field:"",
+    direction:"asc"
+};
+
+let currentStudentPage=1;
+let studentPageSize=10;
+
+
+/* ADD STUDENT */
+
+function showAddStudentForm(){
+    document.getElementById("addStudentForm").classList.remove("hidden");
+    document.getElementById("newStudentName").focus();
+}
+
+function hideAddStudentForm(){
+    document.getElementById("addStudentForm").classList.add("hidden");
+    document.getElementById("addStudentStatus").textContent="";
+}
+
+async function addStudent(){
+
+    const name=document.getElementById("newStudentName").value.trim();
+    const email=document.getElementById("newStudentEmail").value.trim();
+    const department=document.getElementById("newStudentDepartment").value.trim();
+    const ageInput=document.getElementById("newStudentAge").value;
+    const age=Number(ageInput);
+
+    const status=document.getElementById("addStudentStatus");
+    const button=document.getElementById("addStudentButton");
+
+    if(!name||!email||!department||!ageInput){
+        status.textContent="Please fill in all four fields.";
+        status.className="status-message error";
+        return;
+    }
+
+    if(!isValidEmail(email)){
+        status.textContent="Please enter a valid email address.";
+        status.className="status-message error";
+        return;
+    }
+
+    if(!Number.isInteger(age)||age<16||age>60){
+        status.textContent="Age must be a whole number between 16 and 60.";
+        status.className="status-message error";
+        return;
+    }
+
+    if(allStudents.some(s=>
+        (s.email||"").toLowerCase()===email.toLowerCase()
+    )){
+        status.textContent="A student with this email already exists.";
+        status.className="status-message error";
+        return;
+    }
+
+    button.disabled=true;
+    button.textContent="Saving...";
+    status.textContent="Saving student record...";
+    status.className="status-message";
+
+    try{
+        const response=await fetch(API_URL,{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({name,email,department,age})
+        });
+
+        const raw=await response.text();
+        let data={};
+
+        try{data=raw?JSON.parse(raw):{};}catch(e){}
+
+        if(!response.ok){
+            let message=data.message||"Unable to save student.";
+            if(data.errors)message=Object.values(data.errors).join(", ");
+            throw new Error(message);
+        }
+
+        status.textContent="Student registered successfully!";
+        status.className="status-message success";
+
+        document.getElementById("newStudentName").value="";
+        document.getElementById("newStudentEmail").value="";
+        document.getElementById("newStudentDepartment").value="";
+        document.getElementById("newStudentAge").value="";
+
+        await loadStudents();
+        currentStudentPage=1;
+        renderStudents();
+
+    }catch(error){
+        status.textContent=error.message;
+        status.className="status-message error";
+    }finally{
+        button.disabled=false;
+        button.textContent="Save Student";
+    }
+}
+
+
+/* LOAD STUDENTS */
+
 async function loadStudents(){
-  const status=document.getElementById("gridStatus");status.textContent="Loading records...";status.className="status-message";
-  try{
-    const response=await fetch(API_URL);if(!response.ok)throw new Error("Unable to load student records.");
-    const data=await response.json();if(!Array.isArray(data))throw new Error("Unexpected server response.");
-    allStudents=data;originalStudents=JSON.parse(JSON.stringify(data));updateStatistics();updateDepartmentFilter();renderStudents();
-    status.textContent="Student records loaded successfully.";status.className="status-message success";
-  }catch(error){status.textContent=error.message;status.className="status-message error"}
+
+    const status=document.getElementById("gridStatus");
+
+    status.textContent="Loading records...";
+    status.className="status-message";
+
+    try{
+        const response=await fetch(API_URL);
+
+        if(!response.ok)throw new Error("Unable to load student records.");
+
+        const data=await response.json();
+
+        if(!Array.isArray(data)){
+            throw new Error("Unexpected server response.");
+        }
+
+        allStudents=data.map(s=>({...s}));
+        originalStudents=JSON.parse(JSON.stringify(data));
+
+        if(currentSort.field){
+            sortStudentArray();
+        }
+
+        updateStatistics();
+        updateDepartmentFilter();
+        renderStudents();
+        updatePendingChanges();
+
+        status.textContent="Student records loaded successfully.";
+        status.className="status-message success";
+
+    }catch(error){
+        status.textContent=error.message;
+        status.className="status-message error";
+    }
 }
+
 function updateStatistics(){
-  const departments=new Set(allStudents.map(s=>s.department).filter(Boolean));
-  document.getElementById("totalCount").textContent=allStudents.length;
-  document.getElementById("departmentCount").textContent=departments.size;
+
+    const departments=new Set(
+        allStudents.map(s=>s.department).filter(Boolean)
+    );
+
+    document.getElementById("totalCount").textContent=allStudents.length;
+    document.getElementById("departmentCount").textContent=departments.size;
 }
+
 function updateDepartmentFilter(){
-  const filter=document.getElementById("departmentFilter"),selected=filter.value;
-  const departments=[...new Set(allStudents.map(s=>s.department).filter(Boolean))].sort();
-  filter.innerHTML='<option value="">All Departments</option>';
-  departments.forEach(d=>{const option=document.createElement("option");option.value=d;option.textContent=d;filter.appendChild(option)});
-  if(departments.includes(selected))filter.value=selected;
+
+    const filter=document.getElementById("departmentFilter");
+    const selected=filter.value;
+
+    const departments=[
+        ...new Set(allStudents.map(s=>s.department).filter(Boolean))
+    ].sort();
+
+    filter.innerHTML='<option value="">All Departments</option>';
+
+    departments.forEach(d=>{
+        const option=document.createElement("option");
+        option.value=d;
+        option.textContent=d;
+        filter.appendChild(option);
+    });
+
+    if(departments.includes(selected)){
+        filter.value=selected;
+    }
 }
-function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+
+/* SORTING */
+
+function sortStudentArray(){
+
+    const field=currentSort.field;
+
+    allStudents.sort((a,b)=>{
+
+        let valueA=a[field]??"";
+        let valueB=b[field]??"";
+
+        let result=0;
+
+        if(field==="id"||field==="age"){
+            result=Number(valueA)-Number(valueB);
+        }else{
+            result=String(valueA).toLowerCase()
+                .localeCompare(String(valueB).toLowerCase());
+        }
+
+        return currentSort.direction==="asc"?result:-result;
+    });
+}
+
+function sortStudents(field){
+
+    if(currentSort.field===field){
+        currentSort.direction=
+            currentSort.direction==="asc"?"desc":"asc";
+    }else{
+        currentSort.field=field;
+        currentSort.direction="asc";
+    }
+
+    sortStudentArray();
+    updateSortIndicators();
+    currentStudentPage=1;
+    renderStudents();
+}
+
+function updateSortIndicators(){
+
+    ["id","name","email","department","age"].forEach(field=>{
+
+        const indicator=document.getElementById("sort-"+field);
+
+        if(!indicator)return;
+
+        indicator.textContent=currentSort.field===field
+            ?(currentSort.direction==="asc"?"↑":"↓")
+            :"↕";
+    });
+}
+
+
+/* FILTERED STUDENTS */
+
+function getFilteredStudents(){
+
+    const search=document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const department=document.getElementById("departmentFilter").value;
+
+    return allStudents.filter(s=>{
+
+        const matchesSearch=[
+            s.id,s.name,s.email,s.department
+        ].some(v=>String(v??"").toLowerCase().includes(search));
+
+        const matchesDepartment=
+            !department||s.department===department;
+
+        return matchesSearch&&matchesDepartment;
+    });
+}
+
+
+/* PAGINATION */
+
+function resetStudentPage(){
+    currentStudentPage=1;
+    renderStudents();
+}
+
+function changeStudentPage(direction){
+
+    const filtered=getFilteredStudents();
+    const totalPages=Math.max(
+        1,Math.ceil(filtered.length/studentPageSize)
+    );
+
+    currentStudentPage+=direction;
+
+    currentStudentPage=Math.max(
+        1,Math.min(currentStudentPage,totalPages)
+    );
+
+    renderStudents();
+}
+
+function changePageSize(){
+
+    studentPageSize=Number(
+        document.getElementById("pageSizeSelect").value
+    );
+
+    currentStudentPage=1;
+    renderStudents();
+}
+
+function updatePagination(totalRecords){
+
+    const totalPages=Math.max(
+        1,Math.ceil(totalRecords/studentPageSize)
+    );
+
+    currentStudentPage=Math.min(currentStudentPage,totalPages);
+
+    const start=totalRecords===0
+        ?0
+        :(currentStudentPage-1)*studentPageSize+1;
+
+    const end=Math.min(
+        currentStudentPage*studentPageSize,totalRecords
+    );
+
+    document.getElementById("studentPageInfo").textContent=
+        `Showing ${start}–${end} of ${totalRecords} records | Page ${currentStudentPage} of ${totalPages}`;
+
+    document.getElementById("previousPageButton").disabled=
+        currentStudentPage<=1;
+
+    document.getElementById("nextPageButton").disabled=
+        currentStudentPage>=totalPages||totalRecords===0;
+}
+
+
+/* RENDER STUDENTS */
+
 function renderStudents(){
-  const grid=document.getElementById("studentGrid"),search=document.getElementById("searchInput").value.toLowerCase().trim(),department=document.getElementById("departmentFilter").value;
-  const filtered=allStudents.filter(s=>[s.id,s.name,s.email,s.department].some(v=>String(v??"").toLowerCase().includes(search))&&(!department||s.department===department));
-  if(!filtered.length){grid.innerHTML='<tr><td colspan="6">No student records found.</td></tr>';return}
-  grid.innerHTML=filtered.map((s,i)=>`<tr data-id="${Number(s.id)}"><td>${i+1}</td><td>${Number(s.id)}</td><td contenteditable="true" data-field="name">${escapeHTML(s.name)}</td><td contenteditable="true" data-field="email">${escapeHTML(s.email)}</td><td contenteditable="true" data-field="department">${escapeHTML(s.department)}</td><td contenteditable="true" data-field="age">${escapeHTML(s.age)}</td></tr>`).join("");
+
+    const grid=document.getElementById("studentGrid");
+    const filtered=getFilteredStudents();
+
+    const totalPages=Math.max(
+        1,Math.ceil(filtered.length/studentPageSize)
+    );
+
+    currentStudentPage=Math.min(currentStudentPage,totalPages);
+
+    const start=(currentStudentPage-1)*studentPageSize;
+
+    const pageStudents=filtered.slice(
+        start,start+studentPageSize
+    );
+
+    updatePagination(filtered.length);
+
+    if(!filtered.length){
+        grid.innerHTML=
+            '<tr><td colspan="6">No student records found.</td></tr>';
+        return;
+    }
+
+    grid.innerHTML=pageStudents.map((s,i)=>`
+        <tr data-id="${Number(s.id)}">
+            <td>${start+i+1}</td>
+            <td>${Number(s.id)}</td>
+            <td contenteditable="true" data-field="name">${escapeHTML(s.name)}</td>
+            <td contenteditable="true" data-field="email">${escapeHTML(s.email)}</td>
+            <td contenteditable="true" data-field="department">${escapeHTML(s.department)}</td>
+            <td contenteditable="true" data-field="age">${escapeHTML(s.age)}</td>
+        </tr>
+    `).join("");
 }
+
+
+/* TRACK EDITS ACROSS PAGES */
+
+document.getElementById("studentGrid").addEventListener("input",event=>{
+
+    const cell=event.target.closest("[contenteditable='true']");
+    if(!cell)return;
+
+    const row=cell.closest("tr[data-id]");
+    if(!row)return;
+
+    const id=Number(row.dataset.id);
+    const field=cell.dataset.field;
+
+    const student=allStudents.find(s=>Number(s.id)===id);
+    if(!student)return;
+
+    student[field]=cell.textContent.trim();
+
+    updatePendingChanges();
+});
+
+function getChangedStudents(){
+
+    return allStudents.filter(student=>{
+
+        const original=originalStudents.find(
+            s=>Number(s.id)===Number(student.id)
+        );
+
+        if(!original)return false;
+
+        return (
+            String(student.name??"")!==String(original.name??"")||
+            String(student.email??"")!==String(original.email??"")||
+            String(student.department??"")!==String(original.department??"")||
+            Number(student.age)!==Number(original.age)
+        );
+    });
+}
+
+function updatePendingChanges(){
+
+    const count=getChangedStudents().length;
+
+    document.getElementById("pendingChanges").textContent=
+        count?`${count} student record(s) have unsaved changes.`:"No unsaved changes.";
+}
+
+
+/* SAVE CHANGES */
+
 async function saveChanges(){
-  const status=document.getElementById("gridStatus"),rows=document.querySelectorAll("#studentGrid tr[data-id]"),updates=[];
-  for(const row of rows){
-    const id=Number(row.dataset.id),original=originalStudents.find(s=>Number(s.id)===id);if(!original)continue;
-    const updated={id,name:row.querySelector('[data-field="name"]').textContent.trim(),email:row.querySelector('[data-field="email"]').textContent.trim(),department:row.querySelector('[data-field="department"]').textContent.trim(),age:Number(row.querySelector('[data-field="age"]').textContent.trim())};
-    const changed=updated.name!==original.name||updated.email!==original.email||updated.department!==original.department||updated.age!==Number(original.age);
-    if(!changed)continue;
-    if(!updated.name||!updated.email||!updated.department){status.textContent="Name, email and department are required.";status.className="status-message error";return}
-    if(!/^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(updated.email)){status.textContent="Please enter a valid email address.";status.className="status-message error";return}
-    if(!Number.isInteger(updated.age)||updated.age<16||updated.age>60){status.textContent="Age must be between 16 and 60.";status.className="status-message error";return}
-    updates.push(updated);
-  }
-  if(!updates.length){status.textContent="No changes to save.";status.className="status-message";return}
-  status.textContent="Saving changes...";status.className="status-message";let success=0,failed=0;
-  for(const student of updates){
-    try{const r=await fetch(`${API_URL}/${student.id}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(student)});if(r.ok)success++;else failed++}catch(e){failed++}
-  }
-  await loadStudents();
-  status.textContent=failed?`${success} saved. ${failed} failed.`:`${success} student record(s) updated successfully.`;
-  status.className=failed?"status-message error":"status-message success";
-}
-function discardChanges(){allStudents=JSON.parse(JSON.stringify(originalStudents));renderStudents();const s=document.getElementById("gridStatus");s.textContent="Unsaved changes discarded.";s.className="status-message"}
 
-/* EXCEL PREVIEW AND IMPORT */
-let previewedFile=null,previewReady=false;
+    const status=document.getElementById("gridStatus");
+    const button=document.getElementById("saveChangesButton");
+
+    const updates=getChangedStudents();
+
+    if(!updates.length){
+        status.textContent="No changes to save.";
+        status.className="status-message";
+        return;
+    }
+
+    const emails=new Set();
+
+    for(const student of allStudents){
+
+        const email=String(student.email??"").trim().toLowerCase();
+
+        if(!email){
+            status.textContent="Every student must have an email address.";
+            status.className="status-message error";
+            return;
+        }
+
+        if(!isValidEmail(email)){
+            status.textContent=`Invalid email address: ${student.email}`;
+            status.className="status-message error";
+            return;
+        }
+
+        if(emails.has(email)){
+            status.textContent=`Duplicate email address: ${student.email}`;
+            status.className="status-message error";
+            return;
+        }
+
+        emails.add(email);
+    }
+
+    for(const student of updates){
+
+        student.name=String(student.name??"").trim();
+        student.email=String(student.email??"").trim();
+        student.department=String(student.department??"").trim();
+        student.age=Number(student.age);
+
+        if(!student.name||!student.department){
+            status.textContent="Name and department cannot be empty.";
+            status.className="status-message error";
+            return;
+        }
+
+        if(!Number.isInteger(student.age)||student.age<16||student.age>60){
+            status.textContent=`Invalid age for student ID ${student.id}.`;
+            status.className="status-message error";
+            return;
+        }
+    }
+
+    button.disabled=true;
+    status.textContent="Saving modified student records...";
+    status.className="status-message";
+
+    let success=0;
+    let failed=0;
+
+    try{
+
+        for(const student of updates){
+
+            try{
+
+                const response=await fetch(`${API_URL}/${student.id}`,{
+                    method:"PUT",
+                    headers:{"Content-Type":"application/json"},
+                    body:JSON.stringify(student)
+                });
+
+                if(response.ok){
+                    success++;
+                }else{
+                    failed++;
+                }
+
+            }catch(error){
+                failed++;
+            }
+        }
+
+        await loadStudents();
+
+        if(failed){
+            status.textContent=
+                `${success} record(s) saved. ${failed} record(s) could not be saved. Refresh and review the remaining changes.`;
+            status.className="status-message error";
+        }else{
+            status.textContent=
+                `${success} student record(s) updated successfully.`;
+            status.className="status-message success";
+        }
+
+    }finally{
+        button.disabled=false;
+    }
+}
+
+function discardChanges(){
+
+    if(!confirm("Discard all unsaved student changes?"))return;
+
+    allStudents=JSON.parse(JSON.stringify(originalStudents));
+
+    if(currentSort.field){
+        sortStudentArray();
+    }
+
+    renderStudents();
+    updatePendingChanges();
+
+    const status=document.getElementById("gridStatus");
+    status.textContent="Unsaved changes discarded.";
+    status.className="status-message";
+}
+
+
+/* EXCEL IMPORT */
+
+let previewedFile=null;
+let previewReady=false;
+
 async function previewExcel(){
-  const input=document.getElementById("excelFileInput"),status=document.getElementById("excelImportStatus"),results=document.getElementById("excelPreviewResults"),button=document.getElementById("previewButton"),importButton=document.getElementById("importButton"),file=input.files[0];
-  results.classList.add("hidden");importButton.disabled=true;previewReady=false;previewedFile=null;
-  if(!file){status.textContent="Please select an Excel file first.";status.className="status-message error";return}
-  if(!file.name.toLowerCase().endsWith(".xlsx")){status.textContent="Only .xlsx files are supported.";status.className="status-message error";return}
-  const form=new FormData();form.append("file",file);button.disabled=true;status.textContent="Uploading and validating your Excel workbook...";status.className="status-message";
-  try{
-    const response=await fetch("/api/excel/preview",{method:"POST",body:form}),data=await response.json();
-    if(!response.ok||!data.success)throw new Error(data.message||"Excel processing failed.");
-    document.getElementById("previewTotal").textContent=data.totalRows??0;document.getElementById("previewValid").textContent=data.validCount??0;document.getElementById("previewInvalid").textContent=data.invalidCount??0;
-    renderValidPreview(data.validRows||[]);renderInvalidPreview(data.invalidRows||[]);previewedFile=file;previewReady=true;importButton.disabled=Number(data.validCount)<=0;results.classList.remove("hidden");
-    document.getElementById("importHelp").textContent=Number(data.validCount)>0?"Review records and click Import Valid Records to save them.":"There are no valid records to import.";
-    status.textContent="Excel preview generated successfully.";status.className="status-message success";
-  }catch(error){status.textContent=error.message;status.className="status-message error"}finally{button.disabled=false}
+
+    const input=document.getElementById("excelFileInput");
+    const status=document.getElementById("excelImportStatus");
+    const results=document.getElementById("excelPreviewResults");
+    const button=document.getElementById("previewButton");
+    const importButton=document.getElementById("importButton");
+
+    const file=input.files[0];
+
+    results.classList.add("hidden");
+    importButton.disabled=true;
+
+    previewReady=false;
+    previewedFile=null;
+
+    if(!file){
+        status.textContent="Please select an Excel file first.";
+        status.className="status-message error";
+        return;
+    }
+
+    if(!file.name.toLowerCase().endsWith(".xlsx")){
+        status.textContent="Only .xlsx files are supported.";
+        status.className="status-message error";
+        return;
+    }
+
+    const form=new FormData();
+    form.append("file",file);
+
+    button.disabled=true;
+    status.textContent="Uploading and validating your Excel workbook...";
+    status.className="status-message";
+
+    try{
+
+        const response=await fetch("/api/excel/preview",{
+            method:"POST",
+            body:form
+        });
+
+        const data=await response.json();
+
+        if(!response.ok||!data.success){
+            throw new Error(data.message||"Excel processing failed.");
+        }
+
+        document.getElementById("previewTotal").textContent=data.totalRows??0;
+        document.getElementById("previewValid").textContent=data.validCount??0;
+        document.getElementById("previewInvalid").textContent=data.invalidCount??0;
+
+        renderValidPreview(data.validRows||[]);
+        renderInvalidPreview(data.invalidRows||[]);
+
+        previewedFile=file;
+        previewReady=true;
+
+        importButton.disabled=Number(data.validCount)<=0;
+
+        results.classList.remove("hidden");
+
+        document.getElementById("importHelp").textContent=
+            Number(data.validCount)>0
+            ?"Review the records and click Import Valid Records to save them."
+            :"There are no valid records to import.";
+
+        status.textContent="Excel preview generated successfully.";
+        status.className="status-message success";
+
+    }catch(error){
+
+        status.textContent=error.message;
+        status.className="status-message error";
+
+    }finally{
+        button.disabled=false;
+    }
 }
+
 function renderValidPreview(students){
-  const body=document.getElementById("validPreviewRows");
-  if(!students.length){body.innerHTML='<tr><td colspan="6">No valid records found.</td></tr>';return}
-  body.innerHTML=students.map(s=>`<tr><td>${Number(s.excelRow)}</td><td>${escapeHTML(s.name)}</td><td>${escapeHTML(s.email)}</td><td>${escapeHTML(s.department)}</td><td>${escapeHTML(s.age)}</td><td class="valid">VALID</td></tr>`).join("");
+
+    const body=document.getElementById("validPreviewRows");
+
+    if(!students.length){
+        body.innerHTML=
+            '<tr><td colspan="6">No valid records found.</td></tr>';
+        return;
+    }
+
+    body.innerHTML=students.map(s=>`
+        <tr>
+            <td>${Number(s.excelRow)}</td>
+            <td>${escapeHTML(s.name)}</td>
+            <td>${escapeHTML(s.email)}</td>
+            <td>${escapeHTML(s.department)}</td>
+            <td>${escapeHTML(s.age)}</td>
+            <td class="valid">VALID</td>
+        </tr>
+    `).join("");
 }
+
 function renderInvalidPreview(students){
-  const body=document.getElementById("invalidPreviewRows");
-  if(!students.length){body.innerHTML='<tr><td colspan="5">No invalid records found.</td></tr>';return}
-  body.innerHTML=students.map(s=>`<tr><td>${Number(s.excelRow)}</td><td>${escapeHTML(s.name)}</td><td>${escapeHTML(s.email)}</td><td>${escapeHTML(s.department)}</td><td class="invalid">${(s.errors||[]).map(escapeHTML).join("<br>")}</td></tr>`).join("");
+
+    const body=document.getElementById("invalidPreviewRows");
+
+    if(!students.length){
+        body.innerHTML=
+            '<tr><td colspan="5">No invalid records found.</td></tr>';
+        return;
+    }
+
+    body.innerHTML=students.map(s=>`
+        <tr>
+            <td>${Number(s.excelRow)}</td>
+            <td>${escapeHTML(s.name)}</td>
+            <td>${escapeHTML(s.email)}</td>
+            <td>${escapeHTML(s.department)}</td>
+            <td class="invalid">
+                ${(s.errors||[]).map(escapeHTML).join("<br>")}
+            </td>
+        </tr>
+    `).join("");
 }
+
 async function importExcel(){
-  const input=document.getElementById("excelFileInput"),button=document.getElementById("importButton"),status=document.getElementById("importResult"),file=input.files[0];
-  if(!previewReady||!previewedFile||!file||file!==previewedFile){status.textContent="Please preview the currently selected Excel file first.";status.className="status-message error";return}
-  if(!confirm("Import valid student records into MySQL?"))return;
-  const form=new FormData();form.append("file",file);button.disabled=true;status.textContent="Importing valid records into MySQL...";status.className="status-message";
-  try{
-    const response=await fetch("/api/excel/import",{method:"POST",body:form}),data=await response.json();
-    if(!response.ok||!data.success)throw new Error(data.message||"Excel import failed.");
-    status.textContent=`Import completed. ${Number(data.importedCount??0)} record(s) imported. ${Number(data.invalidCount??0)} invalid record(s) skipped.`;status.className="status-message success";
-    document.getElementById("importHelp").textContent="Import completed. The workbook has been processed.";
-    previewReady=false;previewedFile=null;input.value="";await loadStudents();button.textContent="Import Completed";button.disabled=true;
-  }catch(error){status.textContent=error.message;status.className="status-message error";button.disabled=false}
+
+    const input=document.getElementById("excelFileInput");
+    const button=document.getElementById("importButton");
+    const status=document.getElementById("importResult");
+    const file=input.files[0];
+
+    if(!previewReady||!previewedFile||!file||file!==previewedFile){
+        status.textContent=
+            "Please preview the currently selected Excel file first.";
+        status.className="status-message error";
+        return;
+    }
+
+    if(!confirm("Import valid student records into MySQL?"))return;
+
+    const form=new FormData();
+    form.append("file",file);
+
+    button.disabled=true;
+    status.textContent="Importing valid records into MySQL...";
+    status.className="status-message";
+
+    try{
+
+        const response=await fetch("/api/excel/import",{
+            method:"POST",
+            body:form
+        });
+
+        const data=await response.json();
+
+        if(!response.ok||!data.success){
+            throw new Error(data.message||"Excel import failed.");
+        }
+
+        status.textContent=
+            `Import completed. ${Number(data.importedCount??0)} record(s) imported. ${Number(data.invalidCount??0)} invalid record(s) skipped.`;
+
+        status.className="status-message success";
+
+        document.getElementById("importHelp").textContent=
+            "Import completed. The workbook has been processed.";
+
+        previewReady=false;
+        previewedFile=null;
+        input.value="";
+
+        await loadStudents();
+
+        button.textContent="Import Completed";
+        button.disabled=true;
+
+    }catch(error){
+
+        status.textContent=error.message;
+        status.className="status-message error";
+        button.disabled=false;
+    }
 }
+
 function resetExcelImport(){
-  document.getElementById("excelFileInput").value="";document.getElementById("excelPreviewResults").classList.add("hidden");
-  document.getElementById("excelImportStatus").textContent="";document.getElementById("importResult").textContent="";
-  document.getElementById("importHelp").textContent="Preview only: records have not been saved to MySQL.";
-  document.getElementById("previewButton").disabled=false;document.getElementById("importButton").disabled=true;document.getElementById("importButton").textContent="Import Valid Records to MySQL";previewedFile=null;previewReady=false;
-}
-document.getElementById("excelFileInput").addEventListener("change",resetExcelImport);
 
-/* SQL WORKBENCH - no frontend administrator login */
-let sqlResultDataset={columns:[],rows:[]};
+    document.getElementById("excelFileInput").value="";
+    document.getElementById("excelPreviewResults").classList.add("hidden");
+    document.getElementById("excelImportStatus").textContent="";
+    document.getElementById("importResult").textContent="";
+
+    document.getElementById("importHelp").textContent=
+        "Preview only: records have not been saved to MySQL.";
+
+    document.getElementById("previewButton").disabled=false;
+
+    document.getElementById("importButton").disabled=true;
+    document.getElementById("importButton").textContent=
+        "Import Valid Records to MySQL";
+
+    previewedFile=null;
+    previewReady=false;
+}
+
+document.getElementById("excelFileInput")
+    .addEventListener("change",resetExcelImport);
+
+
+/* SQL WORKBENCH */
+
+let sqlResultDataset={
+    columns:[],
+    rows:[]
+};
+
 async function executeSqlQuery(){
-  const editor=document.getElementById("sqlEditor"),button=document.getElementById("runSqlButton"),status=document.getElementById("sqlStatus"),section=document.getElementById("sqlResultsSection"),query=editor.value.trim();
-  if(!query){status.textContent="Please enter a SQL query.";status.className="status-message error";return}
-  const isWrite=/^\s*(INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|TRUNCATE)\b/i.test(query);
-  if(isWrite&&!confirm("This query may change your database. Continue only if you understand its effect."))return;
-  button.disabled=true;button.textContent="Executing...";section.classList.add("hidden");status.textContent="Executing SQL query...";status.className="status-message";
-  try{
-    const response=await fetch("/api/sql/execute",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query})});
-    const raw=await response.text();let data;
-    try{data=raw?JSON.parse(raw):{}}catch(e){throw new Error("The server returned an unreadable response. Check the Spring Boot terminal.")}
-    if(!response.ok||!data.success)throw new Error(data.message||`SQL query failed (HTTP ${response.status}).`);
-    const columns=data.columns||[],rows=data.rows||[];sqlResultDataset={columns,rows};
-    document.getElementById("sqlRowCount").textContent=data.affectedRows??data.rowCount??rows.length;
-    document.getElementById("sqlColumnCount").textContent=columns.length;renderSqlResults(columns,rows);
-    document.getElementById("sqlTruncatedMessage").textContent=data.truncated?"Results were limited to the maximum allowed number of rows.":"All returned records are displayed.";
-    section.classList.remove("hidden");status.textContent=data.message||"Query executed successfully.";status.className="status-message success";saveSqlHistory(query);renderSqlHistory();
-    if(isWrite)await loadStudents();
-  }catch(error){status.textContent=error.message;status.className="status-message error"}finally{button.disabled=false;button.textContent="▶ Run Query"}
-}
-function renderSqlResults(columns,rows){
-  const head=document.getElementById("sqlResultHead"),body=document.getElementById("sqlResultBody");
-  if(!columns.length){head.innerHTML="";body.innerHTML='<tr><td>Command executed. No result columns returned.</td></tr>';return}
-  head.innerHTML=`<tr>${columns.map(c=>`<th>${escapeHTML(c)}</th>`).join("")}</tr>`;
-  if(!rows.length){body.innerHTML=`<tr><td colspan="${columns.length}">Query executed successfully. No records found.</td></tr>`;return}
-  body.innerHTML=rows.map(row=>`<tr>${columns.map(c=>`<td>${escapeHTML(row[c]??"")}</td>`).join("")}</tr>`).join("");
-}
-function openSqlResultsInSpreadsheet(){
-  if(!sqlResultDataset.columns.length){alert("No SQL result columns are available. Run a SELECT query first.");return}
-  switchTab("spreadsheet");let section=document.getElementById("sqlSpreadsheetResults");
-  if(!section){section=document.createElement("div");section.id="sqlSpreadsheetResults";section.className="card";document.getElementById("spreadsheet").appendChild(section)}
-  const {columns,rows}=sqlResultDataset;
-  section.innerHTML=`<div class="card-header"><div><h2>SQL Query Dataset</h2><p class="card-description">Query results transferred from SQL Workbench. This is a view, not an editable database table.</p></div><button class="btn secondary" onclick="document.getElementById('sqlSpreadsheetResults').remove()">Close</button></div><div class="table-wrapper"><table><thead><tr>${columns.map(c=>`<th>${escapeHTML(c)}</th>`).join("")}</tr></thead><tbody>${rows.length?rows.map(row=>`<tr>${columns.map(c=>`<td>${escapeHTML(row[c]??"")}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${columns.length}">No records found.</td></tr>`}</tbody></table></div>`;
-  section.scrollIntoView({behavior:"smooth",block:"start"});
+
+    const editor=document.getElementById("sqlEditor");
+    const button=document.getElementById("runSqlButton");
+    const status=document.getElementById("sqlStatus");
+    const section=document.getElementById("sqlResultsSection");
+
+    const query=editor.value.trim();
+
+    if(!query){
+        status.textContent="Please enter a SQL query.";
+        status.className="status-message error";
+        return;
+    }
+
+    const command=(
+        query.replace(/;\s*$/,"").trim().split(/\s+/,1)[0]||""
+    ).toUpperCase();
+
+    const isWrite=[
+        "INSERT","UPDATE","DELETE","CREATE","ALTER","DROP","TRUNCATE"
+    ].includes(command);
+
+    if(isWrite&&!confirm(
+        "This query may change your database. Continue only if you understand its effect."
+    ))return;
+
+    button.disabled=true;
+    button.textContent="Executing...";
+
+    section.classList.add("hidden");
+
+    status.textContent="Executing SQL query...";
+    status.className="status-message";
+
+    try{
+
+        const response=await fetch("/api/sql/execute",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({query})
+        });
+
+        const raw=await response.text();
+        let data={};
+
+        try{
+            data=raw?JSON.parse(raw):{};
+        }catch(e){
+            throw new Error(
+                "The server returned an unreadable response. Check the Spring Boot terminal."
+            );
+        }
+
+        if(!response.ok||!data.success){
+            throw new Error(
+                data.message||`SQL query failed (HTTP ${response.status}).`
+            );
+        }
+
+        const columns=data.columns||[];
+        const rows=data.rows||[];
+
+        sqlResultDataset={columns,rows};
+
+        const displayedRowCount=command==="SELECT"
+            ?Number(data.rowCount??rows.length)
+            :Number(data.affectedRows??data.rowCount??0);
+
+        document.getElementById("sqlRowCount").textContent=
+            displayedRowCount;
+
+        document.getElementById("sqlColumnCount").textContent=
+            columns.length;
+
+        renderSqlResults(columns,rows);
+
+        document.getElementById("sqlTruncatedMessage").textContent=
+            data.truncated
+            ?"Results were limited to the maximum allowed number of rows."
+            :"All returned records are displayed.";
+
+        section.classList.remove("hidden");
+
+        status.textContent=data.message||"Query executed successfully.";
+        status.className="status-message success";
+
+        saveSqlHistory(query);
+        renderSqlHistory();
+
+        if(isWrite){
+            await loadStudents();
+            await loadDatabaseTables();
+        }
+
+    }catch(error){
+
+        status.textContent=error.message;
+        status.className="status-message error";
+
+    }finally{
+
+        button.disabled=false;
+        button.textContent="▶ Run Query";
+    }
 }
 
-/* SQL QUERY HISTORY */
-function getSqlHistory(){try{return JSON.parse(localStorage.getItem("studentcloud-sql-history")||"[]")}catch(e){return []}}
-function saveSqlHistory(query){let history=getSqlHistory().filter(x=>x!==query);history.unshift(query);localStorage.setItem("studentcloud-sql-history",JSON.stringify(history.slice(0,10)))}
-function renderSqlHistory(){
-  const box=document.getElementById("sqlHistory"),history=getSqlHistory();
-  if(!history.length){box.textContent="No previous queries.";return}
-  box.innerHTML=history.map((q,i)=>`<div class="sql-history-item"><code class="sql-history-query">${escapeHTML(q)}</code><button class="btn secondary" onclick="useSqlHistory(${i})">Load</button></div>`).join("");
+function renderSqlResults(columns,rows){
+
+    const head=document.getElementById("sqlResultHead");
+    const body=document.getElementById("sqlResultBody");
+
+    if(!columns.length){
+        head.innerHTML="";
+        body.innerHTML=
+            '<tr><td>Command executed. No result columns returned.</td></tr>';
+        return;
+    }
+
+    head.innerHTML=`
+        <tr>${columns.map(c=>`<th>${escapeHTML(c)}</th>`).join("")}</tr>
+    `;
+
+    if(!rows.length){
+        body.innerHTML=`
+            <tr><td colspan="${columns.length}">
+                Query executed successfully. No records found.
+            </td></tr>
+        `;
+        return;
+    }
+
+    body.innerHTML=rows.map(row=>`
+        <tr>
+            ${columns.map(c=>`<td>${escapeHTML(row[c]??"")}</td>`).join("")}
+        </tr>
+    `).join("");
 }
-function useSqlHistory(i){const q=getSqlHistory()[i];if(q){document.getElementById("sqlEditor").value=q;document.getElementById("sqlEditor").focus()}}
-function clearSqlHistory(){if(!confirm("Clear all saved SQL query history?"))return;localStorage.removeItem("studentcloud-sql-history");renderSqlHistory()}
-function clearSqlEditor(){document.getElementById("sqlEditor").value="";const s=document.getElementById("sqlStatus");s.textContent="SQL editor cleared.";s.className="status-message"}
-function loadSampleQuery(){document.getElementById("sqlEditor").value="SELECT * FROM student;";document.getElementById("sqlEditor").focus()}
-document.getElementById("sqlEditor").addEventListener("keydown",e=>{if(e.ctrlKey&&e.key==="Enter"){e.preventDefault();executeSqlQuery()}});
-document.addEventListener("DOMContentLoaded",()=>{loadStudents();renderSqlHistory()});
+
+function openSqlResultsInSpreadsheet(){
+
+    if(!sqlResultDataset.columns.length){
+        alert("No SQL result columns are available. Run a SELECT query first.");
+        return;
+    }
+
+    switchTab("spreadsheet");
+
+    let section=document.getElementById("sqlSpreadsheetResults");
+
+    if(!section){
+        section=document.createElement("div");
+        section.id="sqlSpreadsheetResults";
+        section.className="card";
+        document.getElementById("spreadsheet").appendChild(section);
+    }
+
+    const {columns,rows}=sqlResultDataset;
+
+    section.innerHTML=`
+        <div class="card-header">
+            <div>
+                <h2>SQL Query Dataset</h2>
+                <p class="card-description">
+                    Query results transferred from SQL Workbench.
+                    This is a view, not an editable database table.
+                </p>
+            </div>
+            <button class="btn secondary"
+                onclick="document.getElementById('sqlSpreadsheetResults').remove()">
+                Close
+            </button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>${columns.map(c=>`<th>${escapeHTML(c)}</th>`).join("")}</tr>
+                </thead>
+                <tbody>
+                    ${rows.length?rows.map(row=>`
+                        <tr>
+                            ${columns.map(c=>`<td>${escapeHTML(row[c]??"")}</td>`).join("")}
+                        </tr>
+                    `).join(""):`
+                        <tr><td colspan="${columns.length}">No records found.</td></tr>
+                    `}
+                </tbody>
+            </table>
+        </div>
+    `;
+
+    section.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+
+/* SQL HISTORY */
+
+function getSqlHistory(){
+
+    try{
+        return JSON.parse(
+            localStorage.getItem("studentcloud-sql-history")||"[]"
+        );
+    }catch(error){
+        return [];
+    }
+}
+
+function saveSqlHistory(query){
+
+    let history=getSqlHistory().filter(x=>x!==query);
+
+    history.unshift(query);
+
+    localStorage.setItem(
+        "studentcloud-sql-history",
+        JSON.stringify(history.slice(0,10))
+    );
+}
+
+function renderSqlHistory(){
+
+    const box=document.getElementById("sqlHistory");
+    const history=getSqlHistory();
+
+    if(!history.length){
+        box.textContent="No previous queries.";
+        return;
+    }
+
+    box.innerHTML=history.map((q,i)=>`
+        <div class="sql-history-item">
+            <code class="sql-history-query">${escapeHTML(q)}</code>
+            <button class="btn secondary" onclick="useSqlHistory(${i})">
+                Load
+            </button>
+        </div>
+    `).join("");
+}
+
+function useSqlHistory(index){
+
+    const query=getSqlHistory()[index];
+
+    if(query){
+        document.getElementById("sqlEditor").value=query;
+        document.getElementById("sqlEditor").focus();
+    }
+}
+
+function clearSqlHistory(){
+
+    if(!confirm("Clear all saved SQL query history?"))return;
+
+    localStorage.removeItem("studentcloud-sql-history");
+    renderSqlHistory();
+}
+
+function clearSqlEditor(){
+
+    document.getElementById("sqlEditor").value="";
+
+    const status=document.getElementById("sqlStatus");
+    status.textContent="SQL editor cleared.";
+    status.className="status-message";
+}
+
+function loadSampleQuery(){
+
+    document.getElementById("sqlEditor").value=
+        "SELECT * FROM student;";
+
+    document.getElementById("sqlEditor").focus();
+}
+
+document.getElementById("sqlEditor").addEventListener("keydown",event=>{
+
+    if(event.ctrlKey&&event.key==="Enter"){
+        event.preventDefault();
+        executeSqlQuery();
+    }
+});
+
+
+/* DATABASE EXPLORER */
+
+let databaseTables=[];
+
+async function loadDatabaseTables(){
+
+    const status=document.getElementById("databaseStatus");
+    const container=document.getElementById("databaseTables");
+    const button=document.getElementById("refreshDatabaseButton");
+
+    status.textContent="Loading database structure...";
+    status.className="status-message";
+
+    button.disabled=true;
+
+    try{
+
+        const response=await fetch("/api/sql/tables");
+        const data=await response.json();
+
+        if(!response.ok||!data.success){
+            throw new Error(data.message||"Unable to load database tables.");
+        }
+
+        databaseTables=data.tables||[];
+
+        document.getElementById("databaseName").textContent=
+            data.database||"Connected";
+
+        document.getElementById("databaseTableCount").textContent=
+            data.tableCount??databaseTables.length;
+
+        if(!databaseTables.length){
+
+            container.innerHTML=
+                '<p class="status-message">No tables found in this database.</p>';
+
+        }else{
+
+            container.innerHTML=databaseTables.map((table,index)=>`
+                <div class="database-table">
+
+                    <button class="database-table-button"
+                        id="databaseTable${index}"
+                        onclick="selectDatabaseTable(${index})">
+
+                        <span class="arrow">▸</span>
+                        ${escapeHTML(table.tableName)}
+                    </button>
+
+                    <div class="database-columns hidden"
+                        id="databaseColumns${index}">
+
+                        ${(table.columns||[]).map(column=>`
+                            <div class="database-column">
+                                <strong>${escapeHTML(column.name)}</strong>
+                                <span>${escapeHTML(column.type)}</span>
+                            </div>
+                        `).join("")}
+
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        document.getElementById("databaseDetails").textContent=
+            "Select a table to inspect its columns.";
+
+        status.textContent="Database structure loaded successfully.";
+        status.className="status-message success";
+
+    }catch(error){
+
+        container.innerHTML=
+            '<p class="status-message error">Unable to load database tables.</p>';
+
+        status.textContent=error.message;
+        status.className="status-message error";
+
+        document.getElementById("databaseName").textContent="Unavailable";
+        document.getElementById("databaseTableCount").textContent="0";
+
+    }finally{
+
+        button.disabled=false;
+    }
+}
+
+function selectDatabaseTable(index){
+
+    const table=databaseTables[index];
+    if(!table)return;
+
+    databaseTables.forEach((item,i)=>{
+
+        const columns=document.getElementById(`databaseColumns${i}`);
+        const button=document.getElementById(`databaseTable${i}`);
+
+        const selected=i===index;
+
+        columns.classList.toggle("hidden",!selected);
+        button.classList.toggle("selected",selected);
+
+        button.querySelector(".arrow").textContent=
+            selected?"▾":"▸";
+    });
+
+    const details=document.getElementById("databaseDetails");
+
+    details.innerHTML=`
+        <h3 style="margin-bottom:10px">
+            ${escapeHTML(table.tableName)}
+        </h3>
+
+        <p class="card-description">
+            ${(table.columns||[]).length} column(s) detected.
+        </p>
+
+        <div class="table-wrapper" style="margin-top:15px">
+            <table style="min-width:400px">
+                <thead>
+                    <tr>
+                        <th>Column</th>
+                        <th>Data Type</th>
+                        <th>Size</th>
+                        <th>Nullable</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${(table.columns||[]).map(column=>`
+                        <tr>
+                            <td>${escapeHTML(column.name)}</td>
+                            <td>${escapeHTML(column.type)}</td>
+                            <td>${escapeHTML(column.size)}</td>
+                            <td>${column.nullable?"YES":"NO"}</td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="toolbar" style="margin-top:15px">
+            <button class="btn" onclick="openTableInSql(${index})">
+                Open Table in SQL Workbench
+            </button>
+        </div>
+    `;
+}
+
+function openTableInSql(index){
+
+    const table=databaseTables[index];
+    if(!table)return;
+
+    const safeTableName=String(table.tableName).replace(/`/g,"");
+
+    document.getElementById("sqlEditor").value=
+        `SELECT * FROM \`${safeTableName}\`;`;
+
+    switchTab("sql");
+
+    document.getElementById("sqlEditor").focus();
+
+    document.getElementById("sqlEditor").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+}
+
+
+/* INITIAL LOAD */
+
+document.addEventListener("DOMContentLoaded",()=>{
+
+    loadStudents();
+    renderSqlHistory();
+    loadDatabaseTables();
+});
+
 </script>
 </body>
 </html>
